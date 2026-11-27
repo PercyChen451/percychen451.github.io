@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solid Rocket Flight Computer | Percy Chen</title>
+<meta name="description" content="Low-cost dual-deploy flight computer for solid motor rockets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">percy<span>.</span>chen</a>
+    <nav class="nav-links">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta" href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+<section class="page-head"><div class="wrap">
+  <div class="crumb"><a href="index.html">home</a> / <a href="index.html#projects">projects</a> / solid-fc</div>
+  <h1>Solid Rocket Flight Computer</h1>
+  <p class="sub">Separation &amp; recovery testbed</p>
+  <div class="meta-row"><span class="pill ">2024</span><span class="pill ">$21.60 per unit</span></div>
+</div></section>
+<div class="wrap content">
+  <div class="gallery contain tall">
+    <figure class=""><img class="zoom" src="SolidRocket_Schematic.png" alt="Solid rocket flight computer schematic" loading="lazy"><figcaption>Schematic design</figcaption></figure>
+    <figure class=""><img class="zoom" src="SolidRocket_Layout.png" alt="Solid rocket flight computer PCB layout" loading="lazy"><figcaption>PCB layout</figcaption></figure>
+  </div>
+
+  <h2>Overview</h2>
+  <p>Designed a low-cost ($21.60 each), compact flight computer for solid motor rockets to validate separation and recovery algorithms. It serves as a low-cost testbed for data acquisition (DAQ) and dual-deployment recovery logic before implementation on larger liquid vehicles.</p>
+
+  <div class="callout">
+    <h3>System capabilities</h3>
+    <ul>
+      <li><strong>Recovery control:</strong> pyrotechnic channels for dual deployment (drogue &amp; main parachute) based on barometric altitude and IMU data.</li>
+      <li><strong>Data acquisition:</strong> high-speed logging of flight dynamics to validate simulation models.</li>
+      <li><strong>Compact design:</strong> optimized layout to fit small-diameter airframes for rapid testing cycles.</li>
+    </ul>
+  </div>
+  <div class="tags"><span class="tag-pill">PCB Design</span><span class="tag-pill">STM32</span><span class="tag-pill">Sensors &amp; DAQ</span><span class="tag-pill">Pyrotechnics</span></div>
+
+  <div class="pager"><a href="daedalus.html"><small>&larr; Previous</small>Daedalus Ground Controller</a><a class="next" href="ec412.html"><small>Next &rarr;</small>Analog PID Buck Converter</a></div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--text)">Percy Chen</strong><br>
+      B.S. Computer Engineering (Robotics), Boston University
+    </div>
+    <div class="links">
+      <a href="mailto:percy27@bu.edu">percy27@bu.edu</a>
+      <a href="https://www.linkedin.com/in/percy-chen-451ad/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/PercyChen451" target="_blank" rel="noopener">GitHub</a>
+      <a href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

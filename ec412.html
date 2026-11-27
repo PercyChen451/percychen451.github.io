@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analog PID Buck Converter | Percy Chen</title>
+<meta name="description" content="Discrete analog PID-controlled buck converter (EC412).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">percy<span>.</span>chen</a>
+    <nav class="nav-links">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta" href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+<section class="page-head"><div class="wrap">
+  <div class="crumb"><a href="index.html">home</a> / <a href="index.html#projects">projects</a> / ec412</div>
+  <h1>Analog PID Controlled Buck Converter</h1>
+  <p class="sub">EC412 &middot; with Aymeric Blaizot</p>
+  <div class="meta-row"><span class="pill ">Completed Apr 2025</span><span class="pill ">Team: Aymeric Blaizot &amp; Percy Chen</span></div>
+</div></section>
+<div class="wrap content">
+  <div class="gallery contain">
+    <figure class=""><img class="zoom" src="System overview.png" alt="System overview" loading="lazy"><figcaption>System architecture</figcaption></figure>
+    <figure class=""><img class="zoom" src="breadboard.drawio.png" alt="Breadboard" loading="lazy"><figcaption>Circuit assembly</figcaption></figure>
+    <figure class=""><img class="zoom" src="PID_Ltspice.png" alt="PID schematic" loading="lazy"><figcaption>PID schematic</figcaption></figure>
+    <figure class=""><img class="zoom" src="Schmitt_trigger.png" alt="Transient response" loading="lazy"><figcaption>Transient response</figcaption></figure>
+  </div>
+
+  <h2>Overview</h2>
+  <p>Designed and implemented a closed-loop DC-DC converter using discrete analog components to reverse-engineer commercial IC architecture. Built a 5-op-amp PID controller to actively regulate output voltage, balancing transient response speed with stability against noise.</p>
+
+  <div class="callout blue">
+    <h3>Engineering highlights</h3>
+    <ul>
+      <li><strong>Analog control loop:</strong> continuous-time PID controller with independent P, I and D stages to eliminate steady-state error and reduce overshoot.</li>
+      <li><strong>PWM generation:</strong> custom duty-cycle generator using a comparator and a BJT-amplified ramp signal.</li>
+      <li><strong>System performance:</strong> &lt;3% voltage tracking error across the 1.3 V&ndash;3.0 V active range with ~20 mV output ripple.</li>
+    </ul>
+  </div>
+  <div class="tags"><span class="tag-pill">Analog Circuit Design</span><span class="tag-pill">PID Control Theory</span><span class="tag-pill">LTspice Simulation</span><span class="tag-pill">Power Electronics</span></div>
+
+  <div class="pager"><a href="solid-fc.html"><small>&larr; Previous</small>Solid Rocket Flight Computer</a><a class="next" href="ec580.html"><small>Next &rarr;</small>CMOS Low Noise Amplifier</a></div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--text)">Percy Chen</strong><br>
+      B.S. Computer Engineering (Robotics), Boston University
+    </div>
+    <div class="links">
+      <a href="mailto:percy27@bu.edu">percy27@bu.edu</a>
+      <a href="https://www.linkedin.com/in/percy-chen-451ad/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/PercyChen451" target="_blank" rel="noopener">GitHub</a>
+      <a href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

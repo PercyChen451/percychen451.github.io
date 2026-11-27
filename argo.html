@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argo Avionics | Percy Chen</title>
+<meta name="description" content="Flight computer and closed-loop COPV pressure control for a 100k ft liquid rocket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">percy<span>.</span>chen</a>
+    <nav class="nav-links">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta" href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+<section class="page-head"><div class="wrap">
+  <div class="crumb"><a href="index.html">home</a> / <a href="index.html#projects">projects</a> / argo</div>
+  <h1>Argo Avionics</h1>
+  <p class="sub">High-altitude liquid rocket flight computer &amp; closed-loop pressure control</p>
+  <div class="meta-row"><span class="pill ">BURPG</span><span class="pill live">2025.4 &ndash; Present</span><span class="pill ">2-person hardware project</span></div>
+</div></section>
+<div class="wrap content">
+  <div class="callout green">
+    <h3>Latest update</h3>
+    <p style="margin:0;color:var(--muted)"><strong style="color:var(--text)">Cold flow complete:</strong> our newest bipropellant engine was cold-flowed with the flight computer and ground controller in the loop. This follows two rounds of hardware-in-the-loop (HiL) testing that validated real-time actuator response and the sensor feedback loop.</p>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h2>Overview</h2>
+      <p>Flagship high-altitude vehicle designed to reach <strong>100,000 ft</strong>, with an innovative closed-loop controlled COPV system for real-time propellant tank pressure regulation.</p>
+      <div class="gallery">
+        <figure class=""><img class="zoom" src="FC_Rev2.png" alt="Flight computer design" loading="lazy"></figure>
+        <figure class=""><img class="zoom" src="ArgoFC_PCBA.png" alt="PCB layout" loading="lazy"></figure>
+        <figure class=""><img class="zoom" src="ArgoT1power_BMS.png" alt="Power system design" loading="lazy"></figure>
+        <figure class=""><img class="zoom" src="ArgoFC1.png" alt="Argo flight computer" loading="lazy"></figure>
+        <figure class=""><img class="zoom" src="FCPCBA.jpg" alt="Physical PCBA" loading="lazy"></figure>
+        <figure class=""><img class="zoom" src="ArgoFCSim.png" alt="Argo flight computer simulation" loading="lazy"></figure>
+        <div class="wide"><figure class=""><img class="zoom" src="Efuse_pspice.png" alt="E-fuse PSpice simulation" loading="lazy"><figcaption>Flight computer PCB design, layout &amp; simulation</figcaption></figure></div>
+      </div>
+    </div>
+    <figure class="side-img">
+      <img class="zoom" src="ArgoRocket.png" alt="Argo rocket full stack">
+      <figcaption>Argo vehicle stack</figcaption>
+    </figure>
+  </div>
+
+  <h2>Testing</h2>
+  <div class="video-grid">
+    <figure class="vid">
+      <video controls playsinline muted preload="metadata">
+        <source src="Argo_CF.mp4" type="video/mp4">
+        <source src="Argo_CF.mov" type="video/quicktime">
+      </video>
+      <figcaption><strong>Biprop engine cold flow:</strong> flight computer &amp; ground controller in the loop</figcaption>
+    </figure>
+    <figure class="vid">
+      <video controls playsinline muted preload="metadata">
+        <source src="HiL2.mp4" type="video/mp4">
+      </video>
+      <figcaption><strong>HiL test 2:</strong> high-speed actuation</figcaption>
+    </figure>
+  </div>
+  <div class="gallery"><figure class=""><img class="zoom" src="ArgoFCFullPCBA.jpg" alt="Argo flight computer bench test setup" loading="lazy"><figcaption>Bench test setup</figcaption></figure></div>
+
+  <h2>Progress</h2>
+  <div class="checklist">
+    <div class="check done"><span class="box">[x]</span><span><strong>Board bring-up:</strong> power, BMS, ADC, Ethernet PHY, CAN, sensors</span></div>
+    <div class="check done"><span class="box">[x]</span><span><strong>HiL testing:</strong> rounds 1 &amp; 2 complete</span></div>
+    <div class="check done"><span class="box">[x]</span><span><strong>Cold flow:</strong> newest biprop engine, flight &amp; ground computers in the loop</span></div>
+    <div class="check"><span class="box">[ ]</span><span><strong>Next:</strong> Ethernet switch validation</span></div>
+    <div class="check"><span class="box">[ ]</span><span>Flight software integration</span></div>
+    <div class="check"><span class="box">[ ]</span><span>System FMEA &amp; safety review</span></div>
+  </div>
+
+  <h2>My role: project leader &amp; avionics team lead</h2>
+  <div class="grid-cards">
+    <div class="mini"><strong>Avionics architecture</strong>Complete complex system design</div>
+    <div class="mini"><strong>Simulation</strong>LTspice, PSpice, Simulink and Altium circuit simulation</div>
+    <div class="mini"><strong>Test operation leader</strong>SOP, Red Team leader, lab coordinator</div>
+    <div class="mini"><strong>Electrical design</strong>4-layer PCB with robust actuator driver and closed-loop control</div>
+    <div class="mini"><strong>Data acquisition</strong>Delta-sigma ADC for high-speed data acquisition</div>
+    <div class="mini"><strong>Power systems</strong>BMS and protection circuits, soft starter, buck converter</div>
+    <div class="mini"><strong>Communication</strong>Ethernet, CAN bus, LoRa, UART</div>
+  </div>
+
+  <h2>Technical specifications</h2>
+  <div class="tags"><span class="tag-pill">Closed-Loop Control</span><span class="tag-pill">STM32H743</span><span class="tag-pill">4-Layer PCB</span><span class="tag-pill">BMS</span><span class="tag-pill">E-fuse Protection</span><span class="tag-pill">Ethernet Switch</span><span class="tag-pill">Load Switches</span><span class="tag-pill">Delta-Sigma ADC</span><span class="tag-pill">CAN Bus</span><span class="tag-pill">IMU</span><span class="tag-pill">Altimeter</span><span class="tag-pill">Constant Current Driver</span><span class="tag-pill">ESC</span><span class="tag-pill">LoRa</span></div>
+
+  <div class="pager"><a class="next" href="icarus.html"><small>Next &rarr;</small>Icarus Liquid Rocket</a></div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--text)">Percy Chen</strong><br>
+      B.S. Computer Engineering (Robotics), Boston University
+    </div>
+    <div class="links">
+      <a href="mailto:percy27@bu.edu">percy27@bu.edu</a>
+      <a href="https://www.linkedin.com/in/percy-chen-451ad/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/PercyChen451" target="_blank" rel="noopener">GitHub</a>
+      <a href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

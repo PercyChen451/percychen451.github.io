@@ -1,639 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Percy Chen - Portfolio</title>
-    <style>
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; line-height: 1.6; background: #f8f9fa; }
-        
-        /* Header */
-        .header-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .header-image { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-        .header-center { text-align: center; flex-grow: 1; padding: 0 20px; }
-        .header-description { color: #7f8c8d; max-width: 600px; margin: 10px auto 0 auto; font-size: 0.95em; }
-        
-        /* Socials */
-        .social-links { margin-top: 15px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-        .social-btn { padding: 6px 14px; border-radius: 20px; color: white; font-size: 0.9em; text-decoration: none; font-weight: bold; transition: transform 0.2s; }
-        .social-btn:hover { transform: scale(1.05); text-decoration: none; }
-
-        /* Gallery */
-        .front-page-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 40px 0; }
-        .gallery-item { position: relative; height: 200px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: transform 0.3s ease; background: #2c3e50; text-decoration: none; }
-        .gallery-item:hover { transform: translateY(-5px); }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: opacity 0.3s; }
-        .gallery-item:hover img { opacity: 0.4; }
-        .gallery-text { position: absolute; bottom: 0; left: 0; padding: 20px; color: white; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.8)); }
-        .gallery-text h3 { margin: 0; font-size: 1.2em; }
-        .gallery-text p { margin: 5px 0 0; font-size: 0.85em; opacity: 0.9; }
-
-        /* Navigation */
-        .nav-container { background: white; padding: 15px; border-radius: 8px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: sticky; top: 10px; z-index: 100; }
-        .nav-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .nav-link { padding: 10px 20px; background: #f8f9fa; border-radius: 20px; text-decoration: none; color: #2c3e50; font-weight: bold; transition: all 0.3s ease; border: 2px solid transparent; }
-        .nav-link:hover { background: #3498db; color: white; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3); }
-        
-        /* Components */
-        .live-indicator { display: inline-block; width: 10px; height: 10px; background-color: #2ecc71; border-radius: 50%; margin-right: 8px; box-shadow: 0 0 0 rgba(46, 204, 113, 0.4); animation: pulse 2s infinite; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); } }
-        .checklist-item { display: flex; align-items: center; margin-bottom: 10px; }
-        .checkbox { margin-right: 10px; color: #2ecc71; font-weight: bold; }
-        .project { background: white; padding: 30px; margin: 30px 0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .project:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
-        .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; }
-        .project-title { color: #2c3e50; margin: 0; font-size: 1.5em; }
-        .project-subtitle { color: #7f8c8d; font-size: 1.1em; margin: 5px 0 15px 0; }
-        .project-duration { background: #34495e; color: white; padding: 8px 15px; border-radius: 20px; font-size: 0.9em; font-weight: bold; white-space: nowrap; }
-        
-        /* Media */
-        .media-container { text-align: center; margin: 25px 0; }
-        img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin: 5px; transition: transform 0.3s ease; cursor: pointer; }
-        img:hover { transform: scale(1.02); }
-        .video-responsive { overflow: hidden; padding-bottom: 56.25%; position: relative; height: 0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); background: #000; max-width: 800px; margin: 0 auto; }
-        .video-responsive iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; }
-
-        /* Grid */
-        .responsibilities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 20px 0; }
-        .responsibility-card { background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #3498db; transition: transform 0.2s ease; }
-        .responsibility-card:hover { transform: translateX(5px); }
-        .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
-        .tech-tag { background: #3498db; color: white; padding: 4px 10px; border-radius: 12px; font-size: 0.85em; transition: all 0.3s ease; }
-        .tech-tag:hover { background: #2980b9; transform: scale(1.05); }
-        a { color: #0366d6; text-decoration: none; font-weight: bold; }
-        a:hover { text-decoration: underline; }
-        .achievement-badge { background: #e74c3c; color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.8em; margin-left: 10px; display: inline-block; margin-top: 5px; }
-        .section-divider { border: none; height: 2px; background: linear-gradient(90deg, transparent, #3498db, transparent); margin: 40px 0; }
-        
-        /* Utils */
-        #backToTop { position: fixed; bottom: 30px; right: 30px; background: #3498db; color: white; border: none; padding: 15px; border-radius: 50%; cursor: pointer; display: none; z-index: 1000; font-size: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: all 0.3s ease; }
-        #backToTop:hover { background: #2980b9; transform: scale(1.1); }
-        #lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 2000; }
-        #lightbox-img { max-width: 90%; max-height: 90%; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
-        #lightbox-close { position: absolute; top: 20px; right: 20px; background: #e74c3c; color: white; border: none; padding: 12px 18px; border-radius: 50%; cursor: pointer; font-size: 20px; transition: all 0.3s ease; }
-        #lightbox-close:hover { background: #c0392b; transform: scale(1.1); }
-
-        @media (max-width: 768px) {
-            body { padding: 10px; }
-            .header-container { flex-direction: column; text-align: center; }
-            .header-image { margin: 10px 0; }
-            .project-header { flex-direction: column; }
-            .project-duration { margin-top: 10px; align-self: flex-start; }
-            .nav-link { padding: 8px 12px; font-size: 0.9em; }
-            .project-title { font-size: 1.3em; }
-            .rocket-layout { flex-direction: column; }
-            .rocket-column { width: 100% !important; position: static !important; margin-top: 20px; }
-            .tall-rocket-img { max-height: 400px; width: auto !important; object-fit: contain; display: block; margin: 0 auto; }
-            .media-container[style*="grid"] { grid-template-columns: 1fr !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percy Chen | Hardware, Avionics &amp; Robotics</title>
+<meta name="description" content="Portfolio of Percy Chen: avionics, PCB design, power electronics and robotics at Boston University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="header-container">
-        <img src="PercyAn.jpg" alt="Left Image" class="header-image">
-        <div class="header-center">
-            <h1>👋 Hi, I'm Percy Chen</h1>
-            <p>BS in Computer Engineering with a concentration in Robotics @ BU</p>
-            <p class="header-description">
-                Avionics Team Leader and Executive Board Member of the Boston University Rocket Propulsion Group (BURPG), Undergraduate Researcher in the Morphable Biorobotics Lab
-            </p>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/percy-chen-451ad/" class="social-btn" style="background: #0077b5;">LinkedIn</a>
-                <a href="https://github.com/PercyChen451" class="social-btn" style="background: #333;">GitHub</a>
-                <a href="mailto:percy27@bu.edu" class="social-btn" style="background: #ea4335;">Email</a>
-            </div>
-        </div>
-        <img src="Percy.jpg" alt="Right Image" class="header-image">
-    </div>
-
-    <div class="front-page-gallery">
-        <a href="#active" class="gallery-item">
-            <img src="ArgoFCTest.jpg" alt="Active Work">
-            <div class="gallery-text">
-                <h3>⚡ Current Sprint</h3>
-                <p>Argo Avionics System Bring-up</p>
-            </div>
-        </a>
-        <a href="#icarus" class="gallery-item">
-            <img src="IMG_6588.JPG" alt="Icarus">
-            <div class="gallery-text">
-                <h3>🚀 Liquid Engine Rocket</h3>
-                <p>World Record Bipropellant Rocket</p>
-            </div>
-        </a>
-        <a href="#argo" class="gallery-item">
-            <img src="ArgoFCFullPCBA.jpg" alt="Argo">
-            <div class="gallery-text">
-                <h3>🛰️ Argo Avionics</h3>
-                <p>100k ft High-Altitude Flight Computer</p>
-            </div>
-        </a>
-        <a href="#research" class="gallery-item">
-            <img src="SRfigure.png" alt="Research">
-            <div class="gallery-text">
-                <h3>🤖 Robotic Research</h3>
-                <p>Surgical Robots & Machine Learning</p>
-            </div>
-        </a>
-        <a href="#ec412" class="gallery-item">
-            <img src="PID_Ltspice.png" alt="EC412">
-            <div class="gallery-text">
-                <h3>⚡ Analog PID Control</h3>
-                <p>Custom Buck Converter</p>
-            </div>
-        </a>
-                <a href="#balancing" class="gallery-item">
-            <img src="balancing_robot.gif" alt="Balancing Robot">
-            <div class="gallery-text"><h3>⚖️ Balancing Robot</h3><p>PID Control & IMU (WIP)</p></div>
-        </a>
-        <a href="ec580" class="gallery-item">
-            <img src="LNA.png" alt="LNA">
-            <div class="gallery-text"><h3>⚡ Low Noise Ampilfier</h3><p>Analog VLSI project</p></div>
-        </a>
-        <a href="#solid-fc" class="gallery-item">
-            <img src="SolidRocket_Layout.png" alt="Solid Rocket Flight Computer">
-            <div class="gallery-text">
-                <h3>💥 Solid Rocket FC</h3>
-                <p>Separation & Recovery Testbed</p>
-            </div>
-        </a>
-    </div>
-
-    <nav class="nav-container">
-        <div class="nav-links">
-            <a href="#active" class="nav-link">⚡ Active Work</a>
-            <a href="#icarus" class="nav-link">🚀 Icarus</a>
-            <a href="#argo" class="nav-link">🛰️ Argo</a>
-            <a href="#daedalus" class="nav-link">🎛️ Daedalus</a>
-            <a href="#research" class="nav-link">🤖 Research</a>
-            <a href="#ec412" class="nav-link">⚡ EC412</a>
-            <a href="#solid-fc" class="nav-link">💥 Solid Rocket FC</a>
-        </div>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">percy<span>.</span>chen</a>
+    <nav class="nav-links">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta" href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
+  </div>
+</header>
 
-    <hr class="section-divider">
-<section id="active" class="project" style="border-left: 5px solid #2ecc71; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-    
-    <div class="project-header" style="margin-bottom: 20px;">
-        <div>
-            <h2 class="project-title" style="display: flex; align-items: center; gap: 10px;">
-                <span class="live-indicator"></span>
-                Currently Building: Argo Avionics
-            </h2>
-            <p class="project-subtitle">PCB Design, Hardware Integration & Leadership</p>
-        </div>
-        <div class="project-duration" style="background: #27ae60; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85em; height: fit-content;">
-            Current Sprint
-        </div>
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Computer Engineering &middot; Robotics &middot; Boston University</div>
+      <h1>Hi, I'm Percy.<br>I design the <span class="hl">electronics</span> that fly, flow and operate.</h1>
+      <p class="lead">Avionics lead on the Executive Board of the BU Rocket Propulsion Group and undergraduate researcher in the Morphable Biorobotics Lab. I build flight computers, ground systems, power electronics and sensing for rockets and surgical robots.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+        <a class="btn" href="#projects">See projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/percy-chen-451ad/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/PercyChen451" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:percy27@bu.edu">Email</a>
+      </div>
     </div>
+    <img class="avatar" src="Percy.jpg" alt="Percy Chen">
+  </div>
+</div></section>
 
-    <div style="background: #e8f8f5; border-left: 4px solid #27ae60; padding: 15px; border-radius: 4px; margin-bottom: 30px;">
-        <h4 style="margin: 0 0 5px 0; color: #219150; display: flex; align-items: center; gap: 8px;">
-            📅 Latest Update
-        </h4>
-        <p style="margin: 0; color: #444;"><strong>Milestone Reached:</strong> First rounds of Hardware-in-the-Loop (HiL) testing complete. Validated real-time actuator response and sensor feedback loop.</p>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>2,200 lbs</b><span>thrust, collegiate liquid bipropellant world record</span></div>
+    <div class="stat"><b>100+</b><span>engineers directed across avionics, structures, propulsion</span></div>
+    <div class="stat"><b>6</b><span>custom PCBs: flight computers, ground controller, radio</span></div>
+    <div class="stat"><b>100k ft</b><span>target apogee for the Argo vehicle</span></div>
+  </div>
+</div>
+
+<section class="block" style="padding-top:24px"><div class="wrap">
+  <div class="feature">
+    <video controls playsinline muted preload="metadata">
+      <source src="Argo_CF.mp4" type="video/mp4">
+      <source src="Argo_CF.mov" type="video/quicktime">
+      Your browser does not support the video tag.
+    </video>
+    <div>
+      <div class="badge"><span class="dot"></span>Latest</div>
+      <h2>Cold flow of our newest biprop engine</h2>
+      <p class="muted">Full cold flow with my flight computer and ground controller in the loop, driving valves and reading pressure and temperature telemetry in real time.</p>
+      <a class="btn" href="argo.html">Read the Argo build &rarr;</a>
     </div>
+  </div>
+</div></section>
 
-    <div style="display: grid; grid-template-columns: 1fr 400px; gap: 40px; align-items: start;">
-        
-        <div>
-            <h3 style="margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 10px;">🚧 Progress Checklist</h3>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div class="checklist-item" style="background: #fdfdfd; padding: 10px; border: 1px solid #eee; border-radius: 6px;">
-                    <span class="checkbox">☑</span> <strong>Board Bring-up:</strong> Power, BMS, ADC, Ethernet PHY, CAN, Sensors ✅️
-                </div>
-                <div class="checklist-item" style="background: #eafaf1; padding: 10px; border: 1px solid #2ecc71; border-radius: 6px;">
-                    <span class="checkbox">☑</span> <strong>HiL Testing:</strong> Rounds 1 & 2 Complete (See Videos)
-                </div>
-                <div class="checklist-item" style="padding: 10px; opacity: 0.8;">
-                    <span class="checkbox">☐</span> <strong>Next:</strong> Ethernet Switch Validation
-                </div>
-                <div class="checklist-item" style="padding: 10px; opacity: 0.8;">
-                    <span class="checkbox">☐</span> Flight Software Integration
-                </div>
-                <div class="checklist-item" style="padding: 10px; opacity: 0.8;">
-                    <span class="checkbox">☐</span> System FMEA & Safety Review
-                </div>
-            </div>
-            
-            <div style="margin-top: 30px; background: white; padding: 10px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-                <img src="ArgoFCFullPCBA.jpg" alt="ArgoFC Test Setup" style="width: 100%; border-radius: 4px; cursor: pointer;" onclick="openLightbox(this.src)">
-                <p style="margin: 8px 0 0; font-size: 0.85em; color: #666;">📸 Bench Test Setup</p>
-            </div>
-        </div>
+<section class="block" id="projects"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div></div>
+  <div class="cards featured">
+    <a class="card" href="argo.html"><div class="thumb"><img src="ArgoFCFullPCBA.jpg" alt="Argo avionics: 100k ft flight computer" loading="lazy"></div>
+  <div class="body"><div class="tag">Flagship &middot; In progress</div><h3>Argo Avionics</h3><p>Custom flight computer and closed-loop COPV pressure control for a 100,000 ft liquid rocket. Now cold-flow tested with the new bipropellant engine.</p><div class="more">View project &rarr;</div></div></a><a class="card" href="icarus.html"><div class="thumb"><img src="IMG_6588.JPG" alt="Icarus: liquid bipropellant rocket" loading="lazy"></div>
+  <div class="body"><div class="tag">Collegiate world record</div><h3>Icarus</h3><p>First liquid bipropellant rocket in BURPG. 2,200 lbs of thrust, ~13,000 ft apogee, fully recovered.</p><div class="more">View project &rarr;</div></div></a><a class="card" href="amperesand.html"><div class="thumb placeholder">10-LAYER PCB<br>SST ARCHITECTURE</div>
+  <div class="body"><div class="tag">Industry experience</div><h3>Amperesand</h3><p>10-layer thermal controller and power board, plus high-level architecture for a solid-state transformer system.</p><div class="more">View project &rarr;</div></div></a><a class="card" href="research.html"><div class="thumb"><img src="SRfigure.png" alt="Soft robots for minimally invasive surgery" loading="lazy"></div>
+  <div class="body"><div class="tag">Morphable Biorobotics Lab</div><h3>Surgical Robot Research</h3><p>Real-time DAQ, force sensing, vision tracking and ROS2 drivers for a soft surgical robot.</p><div class="more">View project &rarr;</div></div></a>
+  </div>
+  <h3 class="muted mono" style="margin:40px 0 16px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase">More projects</h3>
+  <div class="cards more">
+    <a class="card sm" href="daedalus.html"><div class="thumb"><img src="IcarusGSE1.png" alt="Daedalus Ground Controller" loading="lazy"></div>
+  <div class="body"><div class="tag">BURPG</div><h3>Daedalus Ground Controller</h3><p>Ground-support PCB for propellant loading, valves and ignition.</p></div></a><a class="card sm" href="solid-fc.html"><div class="thumb"><img src="SolidRocket_Layout.png" alt="Solid Rocket Flight Computer" loading="lazy"></div>
+  <div class="body"><div class="tag">Recovery testbed</div><h3>Solid Rocket Flight Computer</h3><p>$21.60 dual-deploy flight computer with STM32 and pyro channels.</p></div></a><a class="card sm" href="ec412.html"><div class="thumb"><img src="PID_Ltspice.png" alt="Analog PID Buck Converter" loading="lazy"></div>
+  <div class="body"><div class="tag">EC412</div><h3>Analog PID Buck Converter</h3><p>Discrete 5-op-amp PID loop regulating a DC-DC converter.</p></div></a><a class="card sm" href="ec580.html"><div class="thumb"><img src="LNA.png" alt="CMOS Low Noise Amplifier" loading="lazy"></div>
+  <div class="body"><div class="tag">EC580 &middot; Analog VLSI</div><h3>CMOS Low Noise Amplifier</h3><p>Two-stage cascode LNA for the GPS band in Cadence.</p></div></a>
+  </div>
+</div></section>
 
-            <div style="background: white; padding: 10px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-                <video width="100%" controls playsinline muted preload="metadata" style="border-radius: 4px; background: #000; display: block;">
-                    <source src="Argo_CF.mov" type="video/mp4">
-                    <source src="Argo_CF.mov" type="video/quicktime">
-                    Your browser does not support the video tag.
-                </video>
-                <p style="margin: 8px 0 0; font-size: 0.85em; color: #666;">🎥 <strong>Biprop Engine Cold Flow:</strong> Flight computer & ground controller in the loop</p>
-            </div>
-
-            <div style="background: white; padding: 10px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-                <video width="100%" controls playsinline muted style="border-radius: 4px; background: #000; display: block;">
-                    <source src="HiL2.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <p style="margin: 8px 0 0; font-size: 0.85em; color: #666;">🎥 <strong>HiL Test 2:</strong> High-Speed Actuation</p>
-            </div>
-
-        </div>
+<section class="block" id="experience"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Where I've worked</div><h2>Experience</h2></div>
+    <a class="btn" href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Full resume (PDF)</a></div>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="when">MAY 2026 &ndash; SEP 2026</div>
+      <h3>Systems Electronics Intern</h3>
+      <div class="org"><a href="amperesand.html">Amperesand Inc.</a></div>
+      <ul>
+        <li>Architected, designed and laid out a 10-layer thermal system controller and power board; improved system performance by 6%.</li>
+        <li>Defined high-level architecture of the SST system with the power electronics and mechanical teams, eliminating 2 single points of failure.</li>
+      </ul>
     </div>
-</section>
-
-    <section id="icarus" class="project">
-        <div class="project-header">
-            <div>
-                <h2 class="project-title">🚀 Icarus - Liquid Bipropellant Rocket</h2>
-                <p class="project-subtitle">Boston University Rocket Propulsion Group (BURPG)</p>
-            </div>
-            <div class="project-duration">2023.11 - 2025.3</div>
-        </div>
-        <div class="media-container">
-            <img src="icaurs_poster.png" alt="Icarus Rocket" width="260" onclick="openLightbox(this.src)">
-            <img src="IMG_6588.JPG" alt="Icarus Rocket" width="300" onclick="openLightbox(this.src)">
-            <p><em>Icarus Rocket</em></p>
-        </div>
-        <div class="media-container">
-            <h3>🎥 Launch Video</h3>
-            <div class="video-responsive">
-                <iframe src="https://www.youtube.com/embed/vnxtU_Yg_ek" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <p style="margin-top:10px;">Or <a href="https://youtu.be/vnxtU_Yg_ek?si=zENWsmLVR8DaiayS" target="_blank">watch on YouTube</a></p>
-        </div>
-        <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ffc107;">
-            <h4 style="margin: 0 0 10px 0;">🏆 Mission Achievements</h4>
-            <ul style="margin: 0;">
-                <li><strong>~13,000 feet</strong> apogee</li>
-                <li><strong>~2,200 lbs</strong> take-off thrust <span class="achievement-badge">World Record</span></li>
-                <li>First successful liquid bipropellant rocket in BURPG</li>
-                <li>Fully recovered with custom recovery system</li>
-            </ul>
-        </div>
-        <div style="background: #e8f4fd; padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #0366d6;">
-            <h4 style="margin: 0 0 15px 0; color: #2c3e50;">📰 Featured in BU Engineering News</h4>
-            <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 250px;">
-                    <h5 style="margin: 0 0 10px 0; color: #0366d6;"><a href="https://www.bu.edu/eng/2025/09/22/skyward-bound/" target="_blank" style="color: #0366d6; text-decoration: none;">Skyward Bound: BU Rocket Propulsion Group Sets New Collegiate Record</a></h5>
-                    <p style="margin: 0; color: #666; font-size: 0.95em;">BU Engineering covers the historic launch of Icarus.</p>
-                </div>
-                <a href="https://www.bu.edu/eng/2025/09/22/skyward-bound/" target="_blank" style="background: #0366d6; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; white-space: nowrap; margin-top: 5px;">Read Article</a>
-            </div>
-        </div>
-        <h3>🔧 My Contributions</h3>
-        <div class="responsibilities-grid">
-            <div class="responsibility-card"><strong>PCB Controller</strong> - Ground system electronics design, full ownership</div>
-            <div class="responsibility-card"><strong>System Integration</strong> - Ground support systems with electronic and Fluid feeding system</div>
-            <div class="responsibility-card"><strong>Recovery Systems</strong> - Electrical support for Separation & Recovery systems</div>
-            <div class="responsibility-card"><strong>Firmware</strong> - Participated in FreeRTOS implementation and testing</div>
-            <div class="responsibility-card"><strong>Web GUI</strong> - Implemented New State machine</div>
-            <div class="responsibility-card"><strong>Field Operations</strong> - Red Team member → Red Team Leader</div>
-        </div>
-    </section>
-<section id="argo" class="project">
-        <div class="project-header">
-            <div>
-                <h2 class="project-title">🚀 Argo - High-Altitude Rocket (WIP)</h2>
-                <p class="project-subtitle">Boston University Rocket Propulsion Group (BURPG)</p>
-                <p style="margin: 5px 0 0 0; color: #666; font-size: 0.95em;">👥 <strong>Team:</strong> 2-Person Hardware Project</p>
-            </div>
-            <div class="project-duration">2025.4 - Present</div>
-        </div>
-
-        <div class="rocket-layout" style="display: flex; gap: 30px; align-items: flex-start;">
-            
-            <div class="content-column" style="flex: 1;">
-                
-                <div class="media-container" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px;">
-                    <div style="aspect-ratio: 4/3; overflow: hidden; border-radius: 8px;">
-                        <img src="FC_Rev2.png" alt="Flight Computer Design" style="width: 100%; height: 100%; object-fit: cover; margin: 0;" onclick="openLightbox(this.src)">
-                    </div>
-                    <div style="aspect-ratio: 4/3; overflow: hidden; border-radius: 8px;">
-                        <img src="ArgoFC_PCBA.png" alt="PCB Layout" style="width: 100%; height: 100%; object-fit: cover; margin: 0;" onclick="openLightbox(this.src)">
-                    </div>
-                    <div style="aspect-ratio: 4/3; overflow: hidden; border-radius: 8px;">
-                        <img src="ArgoT1power_BMS.png" alt="Power System Design" style="width: 100%; height: 100%; object-fit: cover; margin: 0;" onclick="openLightbox(this.src)">
-                    </div>
-                    <div style="aspect-ratio: 4/3; overflow: hidden; border-radius: 8px;">
-                        <img src="ArgoFC1.png" alt="Argo Flight Computer" style="width: 100%; height: 100%; object-fit: cover; margin: 0;" onclick="openLightbox(this.src)">
-                    </div>
-                    <div style="aspect-ratio: 4/3; overflow: hidden; border-radius: 8px;">
-                        <img src="FCPCBA.jpg" alt="Physical PCBA" style="width: 100%; height: 100%; object-fit: cover; margin: 0;" onclick="openLightbox(this.src)">
-                    </div>
-                    <div style="aspect-ratio: 4/3; overflow: hidden; border-radius: 8px;">
-                        <img src="ArgoFCSim.png" alt="Argo FC Simulation" style="width: 100%; height: 100%; object-fit: cover; margin: 0;" onclick="openLightbox(this.src)">
-                    </div>
-                    <div style="grid-column: span 2; aspect-ratio: 21/9; overflow: hidden; border-radius: 8px;">
-                        <img src="Efuse_pspice.png" alt="Efuse PSpice Simulation" style="width: 100%; height: 100%; object-fit: cover; margin: 0;" onclick="openLightbox(this.src)">
-                    </div>
-                </div>
-                
-                <p style="text-align: center; color: #666; font-size: 0.9em; margin-top: -10px;"><em>Flight Computer PCB Design, Layout & Simulation</em></p>
-                
-                <h3>🎯 Project Overview</h3>
-                <p>Flagship high-altitude vehicle designed to reach <strong>100,000 ft</strong> with innovative closed-loop controlled COPV system for real-time propellant tank pressure regulation.</p>
-                
-                <h3>👨‍💼 My Role: Project Leader & Avionics Team Lead</h3>
-                <div class="responsibilities-grid">
-                    <div class="responsibility-card"><strong>Avionics Architecture</strong> - Complete complex system design</div>
-                    <div class="responsibility-card"><strong>Simulation</strong> - LTspice, Pspice, Simulink and Altium circuit simulation</div>
-                    <div class="responsibility-card"><strong>Test Operation Leader</strong> - SOP, Red team leader, Lab coordinator</div>
-                    <div class="responsibility-card"><strong>Electrical Design</strong> - 4-layer PCB with robust actuator driver and closed-loop control</div>
-                    <div class="responsibility-card"><strong>Data acquisition</strong> - Delta-Sigma ADC for hyper-fast data acquisition</div>
-                    <div class="responsibility-card"><strong>Power Systems</strong> - BMS & protection circuits, Soft Starter, Buck converter</div>
-                    <div class="responsibility-card"><strong>Communication</strong> - Ethernet, CAN bus, Lora, UART</div>
-                </div>
-                
-                <h3>🛠️ Technical Specifications</h3>
-                <div class="tech-stack">
-                    <span class="tech-tag">Close Loop Control</span>
-                    <span class="tech-tag">STM32H743</span>
-                    <span class="tech-tag">4-Layer PCB</span>
-                    <span class="tech-tag">BMS</span>
-                    <span class="tech-tag">Efuse Protection</span>
-                    <span class="tech-tag">Ethernet Switch</span>
-                    <span class="tech-tag">Load Switches</span>
-                    <span class="tech-tag">Delta-Sigma ADC</span>
-                    <span class="tech-tag">CAN Bus</span>
-                    <span class="tech-tag">IMU</span>
-                    <span class="tech-tag">Altimeter</span>
-                    <span class="tech-tag">Constant Current Driver</span>
-                    <span class="tech-tag">ESC</span>
-                    <span class="tech-tag">Lora</span>
-                </div>
-            </div>
-            
-            <div class="rocket-column" style="width: 160px; flex-shrink: 0; position: sticky; top: 100px; text-align: center;">
-                <img src="ArgoRocket.png" alt="Argo Rocket Full Stack" class="tall-rocket-img" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);" onclick="openLightbox(this.src)">
-                <p style="font-size: 0.8em; color: #888; margin-top: 10px;">Argo Vehicle Stack</p>
-            </div>
-        </div>
-    </section>
-    <section id="daedalus" class="project">
-        <div class="project-header">
-            <div>
-                <h2 class="project-title">🎛️ Daedalus Ground Support Controller</h2>
-                <p class="project-subtitle">Boston University Rocket Propulsion Group</p>
-            </div>
-            <div class="project-duration">2023.11 - 2025.2</div>
-        </div>
-        <div class="media-container">
-            <img src="DLrev2_testing.jpg" alt="Controller Testing" width="340" onclick="openLightbox(this.src)">
-            <img src="IcarusGSE1.png" alt="Ground Support Equipment" width="430" onclick="openLightbox(this.src)">
-            <p><em>Controller Testing & Ground Support System</em></p>
-        </div>
-        <h3>🔧 Designed for HTS (Horizontal Test Stand) and Icarus</h3>
-        <div class="responsibilities-grid">
-            <div class="responsibility-card"><strong>Circuit Simulation</strong> - LTspice/PSpice</div>
-            <div class="responsibility-card"><strong>Schematic Capture</strong> - Altium Designer</div>
-            <div class="responsibility-card"><strong>PCB Layout</strong> - 4-layer design</div>
-            <div class="responsibility-card"><strong>Design Reviews</strong> - Formal validation</div>
-            <div class="responsibility-card"><strong>Firmware Integration</strong> - System control</div>
-            <div class="responsibility-card"><strong>GUI Development</strong> - Operational interface</div>
-        </div>
-        <h3>🎯 System Capabilities</h3>
-        <ul>
-            <li><strong>Propellant Loading</strong> - Precise control systems</li>
-            <li><strong>Data Acquisition</strong> - Real-time telemetry</li>
-            <li><strong>Engine Ignition</strong> - Controlled sequences</li>
-            <li><strong>Valve Control</strong> - Vehicle/Test stand main valve operations</li>
-        </ul>
-    </section>
-
-    <section id="research" class="project">
-        <div class="project-header">
-            <div>
-                <h2 class="project-title">🤖 Surgical Robot Research</h2>
-                <p class="project-subtitle">Morphable Biorobotics Lab, Boston University</p>
-            </div>
-            <div class="project-duration">Ongoing Research</div>
-        </div>
-        <div class="media-container">
-            <img src="SRfigure.png" alt="Surgical Robot Design" width="400" onclick="openLightbox(this.src)">
-            <img src="Tracking.png" alt="Tracking System" width="400" onclick="openLightbox(this.src)">
-            <img src="FS.png" alt="Force Sensor PCB" width="300" onclick="openLightbox(this.src)">
-            <img src="HapticsGUI.png" alt="HapticsUI" width="445" onclick="openLightbox(this.src)">
-            <p><em>Soft Robot Design & Tracking System</em></p>
-        </div>
-        <h3>🔬 Research Focus</h3>
-        <p>Developing electrical control system, ROS2 Firmware and close loop controller for minimally invasive surgery (MIS) soft robots, with Prof. Ranzani and PhD Candidate Leonardo Zamora.</p>
-        <div style="background: #f3e5f5; padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #8e24aa;">
-            <h4 style="margin: 0 0 15px 0; color: #4a148c;">📰 Featured in BU CISE News</h4>
-            <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 250px;">
-                    <h5 style="margin: 0 0 10px 0; color: #8e24aa;">
-                        <a href="https://www.bu.edu/cise/how-a-low-cost-soft-robot-is-learning-to-perform-surgery-inside-a-beating-heart/" target="_blank" style="color: #8e24aa; text-decoration: none;">How a Low-Cost Soft Robot Is Learning to Perform Surgery Inside a Beating Heart</a>
-                    </h5>
-                    <p style="margin: 0; color: #666; font-size: 0.95em;">Highlighting our research with Leonardo Zamora on autonomous soft robots for minimally invasive surgery.</p>
-                </div>
-                <a href="https://www.bu.edu/cise/how-a-low-cost-soft-robot-is-learning-to-perform-surgery-inside-a-beating-heart/" target="_blank" style="background: #8e24aa; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; white-space: nowrap; margin-top: 5px;">Read Article</a>
-            </div>
-        </div>
-        <h3>🔧 Technical Contributions</h3>
-        <div class="responsibilities-grid">
-            <div class="responsibility-card"><strong>Data Acquisition</strong> - 8-channel 18bits real-time system with 1000 SPS</div>
-            <div class="responsibility-card"><strong>Force Sensor</strong> - 6 DOF (XYZ Force & Torque), ± 15mN precision at each Axis</div>
-            <div class="responsibility-card"><strong>Tracking System</strong> - 3-camera position tracking and magnetic localization</div>
-            <div class="responsibility-card"><strong>Machine Learning</strong> - Calibrated sensor with FCNN (Feed-Forward Neural Networks)</div>
-        </div>
-    </section>
-    <section id="solid-fc" class="project">
-        <div class="project-header">
-            <div>
-                <h2 class="project-title">💥 Solid Rocket Flight Computer</h2>
-                <p class="project-subtitle">Separation & Recovery Testbed</p>
-            </div>
-            <div class="project-duration">2024</div>
-        </div>
-
-        <div class="media-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img src="SolidRocket_Schematic.png" alt="Schematic" style="height: 200px; object-fit: cover; width: 100%;" onclick="openLightbox(this.src)">
-                <span style="font-size: 0.8em; color: #666; margin-top: 5px;">Schematic Design</span>
-            </div>
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img src="SolidRocket_Layout.png" alt="PCB Layout" style="height: 200px; object-fit: cover; width: 100%;" onclick="openLightbox(this.src)">
-                <span style="font-size: 0.8em; color: #666; margin-top: 5px;">PCB Layout</span>
-            </div>
-        </div>
-
-        <div class="project-details">
-            <h3>Project Overview</h3>
-            <p>
-                Designed a low cost (21.6$ each)compact flight computer specifically for solid motor rockets to validate separation and recovery algorithms. 
-                This system serves as a low-cost testbed for Data Acquisition (DAQ) and dual-deployment recovery logic before implementation on larger liquid vehicles.
-            </p>
-
-            <div style="background: #fff8e1; padding: 15px; border-radius: 6px; border-left: 4px solid #ff9800; margin-top: 15px;">
-                <h4 style="margin-top: 0; font-size: 1rem; color: #e65100;">System Capabilities</h4>
-                <ul style="padding-left: 20px; margin-bottom: 0;">
-                    <li style="margin-bottom: 8px;">
-                        <strong>Recovery Control:</strong> Pyrotechnic channels for dual-deployment (Drogue & Main parachute) based on barometric altitude and IMU data.
-                    </li>
-                    <li style="margin-bottom: 8px;">
-                        <strong>Data Acquisition:</strong> High-speed logging of flight dynamics to validate simulation models.
-                    </li>
-                    <li style="margin-bottom: 8px;">
-                        <strong>Compact Design:</strong> Optimized layout to fit within small-diameter airframes for rapid testing cycles.
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="tech-stack" style="margin-top: 20px;">
-            <span class="tech-tag" style="background: #ff9800;">PCB Design</span>
-            <span class="tech-tag" style="background: #ff9800;">STM32</span>
-            <span class="tech-tag" style="background: #ff9800;">Sensors & DAQ</span>
-            <span class="tech-tag" style="background: #ff9800;">Pyrotechnics</span>
-        </div>
-    </section>
-    <section id="ec412" class="project">
-        <div class="project-header">
-            <div>
-                <h2 class="project-title">⚡ EC412 Project</h2>
-                <p class="project-subtitle">Custom Analog PID Controlled Buck Converter</p>
-            </div>
-            <div class="project-duration">Completed Apr 2025</div>
-        </div>
-        <p class="role"><strong>Team:</strong> Aymeric Blaizot & Percy Chen</p>
-
-        <div class="media-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img src="System overview.png" alt="System Overview" style="height: 200px; object-fit: cover; width: 100%;" onclick="openLightbox(this.src)">
-                <span style="font-size: 0.8em; color: #666; margin-top: 5px;">System Architecture</span>
-            </div>
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img src="breadboard.drawio.png" alt="Breadboard" style="height: 200px; object-fit: cover; width: 100%;" onclick="openLightbox(this.src)">
-                <span style="font-size: 0.8em; color: #666; margin-top: 5px;">Circuit Assembly</span>
-            </div>
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img src="PID_Ltspice.png" alt="PID Schematic" style="height: 200px; object-fit: cover; width: 100%;" onclick="openLightbox(this.src)">
-                <span style="font-size: 0.8em; color: #666; margin-top: 5px;">PID Schematic</span>
-            </div>
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img src="Schmitt_trigger.png" alt="Transient Response" style="height: 200px; object-fit: cover; width: 100%;" onclick="openLightbox(this.src)">
-                <span style="font-size: 0.8em; color: #666; margin-top: 5px;">Transient Response</span>
-            </div>
-        </div>
-
-        <div class="project-details">
-            <h3>Project Overview</h3>
-            <p>
-                Designed and implemented a closed-loop DC-DC converter using discrete analog components to reverse-engineer commercial IC architecture. 
-                Constructed a 5-op-amp PID controller to actively regulate output voltage, balancing transient response speed with stability against noise.
-            </p>
-            <div style="background: #f9fafb; padding: 15px; border-radius: 6px; border-left: 4px solid #3b82f6; margin-top: 15px;">
-                <h4 style="margin-top: 0; font-size: 1rem;">Engineering Highlights</h4>
-                <ul style="padding-left: 20px; margin-bottom: 0;">
-                    <li style="margin-bottom: 8px;"><strong>Analog Control Loop:</strong> Built a continuous-time PID controller with independent P, I, and D stages to eliminate steady-state error and reduce overshoot.</li>
-                    <li style="margin-bottom: 8px;"><strong>PWM Generation:</strong> Engineered a custom duty-cycle generator using a comparator and BJT-amplified ramp signal.</li>
-                    <li style="margin-bottom: 8px;"><strong>System Performance:</strong> Achieved &lt;3% voltage tracking error in the 1.3V–3.0V active range with low output ripple (~20mV).</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="tech-stack" style="margin-top: 20px;">
-            <span class="tech-tag">Analog Circuit Design</span>
-            <span class="tech-tag">PID Control Theory</span>
-            <span class="tech-tag">LTspice Simulation</span>
-            <span class="tech-tag">Power Electronics</span>
-        </div>
-    </section>
-<section id="ec580" class="project">
-        <div class="project-header">
-            <div>
-                <h2 class="project-title">📡 EC580 - CMOS Low Noise Amplifier</h2>
-                <p class="project-subtitle">1.5-GHz GPS Receiver Front-End</p>
-            </div>
-            <div class="project-duration">Fall 2025</div>
-        </div>
-        <p class="role"><strong>Team:</strong> Percy Chen, Aaron Villagomez, Vincent Lin</p>
-
-        <div class="media-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img src="LNA.png" alt="LNA Schematic" style="height: 200px; object-fit: cover; width: 100%;" onclick="openLightbox(this.src)">
-                <span style="font-size: 0.8em; color: #666; margin-top: 5px;">Cadence Schematic</span>
-            </div>
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img src="Gain_NF.png" alt="Gain and Noise Figure" style="height: 200px; object-fit: cover; width: 100%;" onclick="openLightbox(this.src)">
-                <span style="font-size: 0.8em; color: #666; margin-top: 5px;">Gain (S21) & Noise Figure</span>
-            </div>
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <img src="Impedance.png" alt="Impedance Matching" style="height: 200px; object-fit: cover; width: 100%;" onclick="openLightbox(this.src)">
-                <span style="font-size: 0.8em; color: #666; margin-top: 5px;">Input/Output Impedance</span>
-            </div>
-        </div>
-
-        <div class="project-details">
-            <h3>Project Overview</h3>
-            <p>
-                Designed and simulated a high-performance CMOS Low Noise Amplifier (LNA) targeted for the 1.575 GHz GPS band. 
-                Addressed the challenge of detecting weak signals (-130 dBm) by implementing a two-stage Cascode architecture with inductive source degeneration to optimize Noise Figure (NF) and Gain without noisy resistive matching.
-            </p>
-
-            <div style="background: #f9fafb; padding: 15px; border-radius: 6px; border-left: 4px solid #8e44ad; margin-top: 15px;">
-                <h4 style="margin-top: 0; font-size: 1rem; color: #8e44ad;">Engineering Highlights</h4>
-                <ul style="padding-left: 20px; margin-bottom: 0;">
-                    <li style="margin-bottom: 8px;">
-                        <strong>Performance:</strong> Achieved a high forward gain (S21) of ~55 dB and a low Noise Figure of 3.9 dB at 1.42 GHz, verifying effective weak-signal amplification.
-                    </li>
-                    <li style="margin-bottom: 8px;">
-                        <strong>Topology Design:</strong> Utilized Inductive Source Degeneration to create a real 50Ω input impedance match without thermal noise penalties.
-                    </li>
-                    <li style="margin-bottom: 8px;">
-                        <strong>Advanced Sizing:</strong> Optimized transistor channel lengths (150nm for gain/linearity, 50nm for RF speed) to balance bandwidth against DC stability.
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="tech-stack" style="margin-top: 20px;">
-            <span class="tech-tag" style="background: #8e44ad;">Cadence Virtuoso</span>
-            <span class="tech-tag" style="background: #8e44ad;">Spectre RF</span>
-            <span class="tech-tag" style="background: #8e44ad;">Analog IC Design</span>
-            <span class="tech-tag" style="background: #8e44ad;">S-Parameter Analysis</span>
-            <span class="tech-tag" style="background: #8e44ad;">Impedance Matching</span>
-        </div>
-    </section>
-    <button id="backToTop" onclick="scrollToTop()">↑</button>
-
-    <div id="lightbox" onclick="closeLightbox()">
-        <button id="lightbox-close">&times;</button>
-        <img id="lightbox-img" src="" alt="Full Screen Image">
+    <div class="t-item">
+      <div class="when">OCT 2023 &ndash; PRESENT</div>
+      <h3>Avionics Lead, Executive Board</h3>
+      <div class="org">Boston University Rocket Propulsion Group (BURPG)</div>
+      <ul>
+        <li>Directed 100+ engineers across avionics, structures and propulsion; oversaw integration for all major projects.</li>
+        <li>Red Team Lead: ran safety review boards and anomaly response, defining Go/No-Go criteria and FMEA for liquid engine testing.</li>
+        <li>Led launch operations for the team's first rocket, a collegiate liquid bipropellant record (2,200 lbs thrust, 13k ft).</li>
+        <li>Designed and assembled 6 custom PCBs (flight computers, ground controller, radio receiver) in Altium and KiCad.</li>
+      </ul>
     </div>
+    <div class="t-item">
+      <div class="when">APR 2025 &ndash; PRESENT</div>
+      <h3>Undergraduate Researcher</h3>
+      <div class="org"><a href="research.html">Morphable Biorobotics Lab</a></div>
+      <ul>
+        <li>Built real-time data acquisition and actuator drivers (C++/ROS2) for a soft minimally invasive surgery robot, improving control accuracy by 25%.</li>
+        <li>Designed a biocompatible force sensor (&plusmn;15 mN precision) using Altium and Ansys, with kinematic modeling for dynamic feedback control.</li>
+        <li>Implemented tip position tracking with OpenCV and fiducial markers at sub-millimeter accuracy.</li>
+      </ul>
+    </div>
+    <div class="t-item">
+      <div class="when">NOV 2022 &ndash; FEB 2023</div>
+      <h3>Engineering Intern</h3>
+      <div class="org">Rosti Integrated Manufacturing Solutions</div>
+      <ul>
+        <li>Streamlined manufacturing (3D printing, CNC, injection molding), reducing prototype production time by 8%.</li>
+        <li>Validated PCBs for consumer electronics (LARQ bottle), resolving critical design faults.</li>
+        <li>Took two electromechanical designs from concept to functional prototype in 3 months.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
 
-    <script>
-        // Lightbox Functionality
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
+<section class="block" id="skills"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Toolbox</div><h2>Skills</h2></div></div>
+  <div class="skills">
+    <div class="skill-box"><h3>Hardware</h3>
+      <div class="tags"><span class="tag-pill">Analog/Digital Circuits</span><span class="tag-pill">Power Electronics</span><span class="tag-pill">PCB Design (Altium, KiCad)</span><span class="tag-pill">Control Systems</span><span class="tag-pill">STM32</span><span class="tag-pill">FMEA</span><span class="tag-pill">LTspice / PSpice</span></div>
+    </div>
+    <div class="skill-box"><h3>Software</h3>
+      <div class="tags"><span class="tag-pill">C++</span><span class="tag-pill">Python</span><span class="tag-pill">MATLAB &amp; Simulink</span><span class="tag-pill">ROS2</span><span class="tag-pill">OpenCV</span><span class="tag-pill">Git / GitLab</span><span class="tag-pill">FreeRTOS</span></div>
+    </div>
+  </div>
+</div></section>
 
-        function openLightbox(src) {
-            lightboxImg.src = src;
-            lightbox.style.display = 'flex';
-        }
-
-        function closeLightbox() {
-            lightbox.style.display = 'none';
-        }
-
-        // Back to Top Button Logic
-        const backToTopBtn = document.getElementById("backToTop");
-        
-        window.onscroll = function() {
-            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-                backToTopBtn.style.display = "block";
-            } else {
-                backToTopBtn.style.display = "none";
-            }
-        };
-
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--text)">Percy Chen</strong><br>
+      B.S. Computer Engineering (Robotics), Boston University
+    </div>
+    <div class="links">
+      <a href="mailto:percy27@bu.edu">percy27@bu.edu</a>
+      <a href="https://www.linkedin.com/in/percy-chen-451ad/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/PercyChen451" target="_blank" rel="noopener">GitHub</a>
+      <a href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>

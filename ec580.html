@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMOS Low Noise Amplifier | Percy Chen</title>
+<meta name="description" content="Cascode CMOS LNA for the GPS band designed in Cadence (EC580).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">percy<span>.</span>chen</a>
+    <nav class="nav-links">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta" href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+<section class="page-head"><div class="wrap">
+  <div class="crumb"><a href="index.html">home</a> / <a href="index.html#projects">projects</a> / ec580</div>
+  <h1>CMOS Low Noise Amplifier</h1>
+  <p class="sub">EC580 &middot; 1.5-GHz GPS receiver front-end</p>
+  <div class="meta-row"><span class="pill ">Fall 2025</span><span class="pill ">Team: Percy Chen, Aaron Villagomez, Vincent Lin</span></div>
+</div></section>
+<div class="wrap content">
+  <div class="gallery contain">
+    <figure class=""><img class="zoom" src="LNA.png" alt="LNA schematic" loading="lazy"><figcaption>Cadence schematic</figcaption></figure>
+    <figure class=""><img class="zoom" src="Gain_NF.png" alt="Gain and noise figure" loading="lazy"><figcaption>Gain (S21) &amp; noise figure</figcaption></figure>
+    <figure class=""><img class="zoom" src="Impedance.png" alt="Impedance matching" loading="lazy"><figcaption>Input/output impedance</figcaption></figure>
+  </div>
+
+  <h2>Overview</h2>
+  <p>Designed and simulated a high-performance CMOS low noise amplifier (LNA) targeted at the 1.575 GHz GPS band. To detect weak signals (-130 dBm), I used a two-stage cascode architecture with inductive source degeneration to optimize noise figure (NF) and gain without noisy resistive matching.</p>
+
+  <div class="callout" style="border-left-color:#b07cff">
+    <h3 style="color:#b07cff">Engineering highlights</h3>
+    <ul>
+      <li><strong>Performance:</strong> forward gain (S21) of ~55 dB and a noise figure of 3.9 dB at 1.42 GHz, verifying effective weak-signal amplification.</li>
+      <li><strong>Topology:</strong> inductive source degeneration creates a real 50 &Omega; input match without thermal noise penalties.</li>
+      <li><strong>Sizing:</strong> transistor channel lengths tuned (150 nm for gain/linearity, 50 nm for RF speed) to balance bandwidth against DC stability.</li>
+    </ul>
+  </div>
+  <div class="tags"><span class="tag-pill">Cadence Virtuoso</span><span class="tag-pill">Spectre RF</span><span class="tag-pill">Analog IC Design</span><span class="tag-pill">S-Parameter Analysis</span><span class="tag-pill">Impedance Matching</span></div>
+
+  <div class="pager"><a href="ec412.html"><small>&larr; Previous</small>Analog PID Buck Converter</a></div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--text)">Percy Chen</strong><br>
+      B.S. Computer Engineering (Robotics), Boston University
+    </div>
+    <div class="links">
+      <a href="mailto:percy27@bu.edu">percy27@bu.edu</a>
+      <a href="https://www.linkedin.com/in/percy-chen-451ad/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/PercyChen451" target="_blank" rel="noopener">GitHub</a>
+      <a href="Percy_Chen_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
