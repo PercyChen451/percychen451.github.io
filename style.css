@@ -353,3 +353,9 @@ footer a:hover { color: var(--accent); }
   * { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Transparent line-art diagrams (power trees): white backing so dark lines stay readable on the dark theme */
+img[src*="PowerTree"] { background: #fff; border-radius: 10px; }
+.gallery figure:has(img[src*="PowerTree"]) { grid-column: 1 / -1; }
+.gallery figure img[src*="PowerTree"] { background: #fff; height: auto; max-height: 480px; object-fit: contain; padding: 12px; }
+#lightbox img[src*="PowerTree"] { padding: 16px; box-sizing: border-box; }
